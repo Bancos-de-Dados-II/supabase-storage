@@ -1,6 +1,7 @@
 import { createClient } from '@supabase/supabase-js'
 import dotenv from 'dotenv'
 dotenv.config();
+import fs from 'node:fs'
 
 // Use publishable key for frontend applications
 const supabase = createClient(process.env.PROJECT_URL, 
@@ -13,6 +14,16 @@ const storage = supabase.storage
 const regularBucket = storage.from('aula')
 
 // Lista todos os arquivos... evitar
-regularBucket.list().then(result=>{
+// regularBucket.list().then(result=>{
+//     console.log(result);
+// });
+
+const file = fs.readFileSync('/home/paulo/Área de trabalho/cadeira.png')
+
+regularBucket.upload('cadeira_salva.png', file,{
+    contentType: 'image/png'
+}).then(result=>{
     console.log(result);
-});
+}).catch(error=>{
+    console.log(error);
+})
