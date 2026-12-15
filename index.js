@@ -18,6 +18,7 @@ const regularBucket = storage.from('aula')
 //     console.log(result);
 // });
 
+//Salvando arquivo no bucket
 const file = fs.readFileSync('/home/paulo/Área de trabalho/cadeira.png')
 
 regularBucket.upload('cadeira_salva.png', file,{
