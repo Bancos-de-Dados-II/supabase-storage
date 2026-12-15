@@ -19,12 +19,16 @@ const regularBucket = storage.from('aula')
 // });
 
 //Salvando arquivo no bucket
-const file = fs.readFileSync('/home/paulo/Área de trabalho/cadeira.png')
+// const file = fs.readFileSync('/home/paulo/Área de trabalho/cadeira.png')
 
-regularBucket.upload('cadeira_salva.png', file,{
-    contentType: 'image/png'
-}).then(result=>{
-    console.log(result);
-}).catch(error=>{
-    console.log(error);
-})
+// regularBucket.upload('cadeira_salva.png', file,{
+//     contentType: 'image/png'
+// }).then(result=>{
+//     console.log(result);
+// }).catch(error=>{
+//     console.log(error);
+// })
+
+//Obtendo URL pública do arquivo
+const {data} = regularBucket.getPublicUrl('cadeira_salva.png');
+console.log(data.publicUrl);
