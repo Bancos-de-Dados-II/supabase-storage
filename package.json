@@ -19,6 +19,8 @@
   },
   "homepage": "https://github.com/Bancos-de-Dados-II/supabase-storage#readme",
   "dependencies": {
-    "@supabase/storage-js": "^2.120.1"
+    "@supabase/storage-js": "^2.120.1",
+    "@supabase/supabase-js": "^2.120.1",
+    "dotenv": "^18.0.10"
   }
 }
